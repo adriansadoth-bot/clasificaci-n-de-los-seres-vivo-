@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clasificación de los Seres Vivos - Docente Arian Acosta Muñoz</title>
+    
+    <!-- Google Fonts y Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;500;700&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS: DISEÑO PROFESIONAL Y ACCESIBILIDAD */
+        :root {
+            --primary: #1b4332;
+            --secondary: #2d6a4f;
+            --accent: #ff9f1c;
+            --bg-light: #f1f5f9;
+            --white: #ffffff;
+            --text-main: #1e293b;
+            --correct: #22c55e;
+            --info: #3b82f6;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.8;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid var(--accent);
+        }
+
+        .teacher-badge {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+
+        /* TEORÍA Y CARDS */
+        .section-title {
+            text-align: center;
+            margin: 3rem 0 2rem;
+            color: var(--primary);
+            font-size: 2rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+            width: auto;
+        }
+
+        .theory-block {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .reinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card-reino {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-top: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+
+        .card-reino:hover { transform: translateY(-5px); }
+
+        /* INTERACTIVIDAD: BOTONES DE RESPUESTA */
+        .answer-box {
+            display: none;
+            background: #fdf2f2;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .btn-reveal {
+            background: var(--info);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-reveal:hover { background: #2563eb; }
+
+        /* ACTIVIDADES */
+        .activity-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 2px solid #e2e8f0;
+        }
+
+        .score-panel {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: var(--white);
+            padding: 1rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        /* DRAG & DROP */
+        .drop-zone {
+            min-height: 100px;
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 10px 0;
+            background: #f8fafc;
+        }
+
+        .draggable-item {
+            background: var(--secondary);
+            color: white;
+            padding: 10px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: grab;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .reinos-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Clasificación de los Seres Vivos</h1>
+    <div class="teacher-badge">Docente: Arian Acosta Muñoz</div>
+    <p style="margin-top:15px; opacity: 0.9;">Explora la biodiversidad a través de la Taxonomía y los 5 Reinos.</p>
+</header>
+
+<div class="container">
+    
+    <!-- DASHBOARD DE PROGRESO -->
+    <div class="score-panel">
+        <div><i class="fas fa-star text-accent"></i> Puntos: <span id="score">0</span></div>
+        <div><i class="fas fa-check-circle"></i> Logros: <span id="achievements">0</span>/6</div>
+    </div>
+
+    <!-- BLOQUE TEÓRICO 1: TAXONOMÍA -->
+    <section class="theory-block">
+        <h2 class="section-title">1. ¿Qué es la Clasificación?</h2>
+        <p>La **Taxonomía** es la ciencia que nombra y organiza a los seres vivos basándose en características compartidas y su historia evolutiva. Gracias a **Carl Linneo**, usamos la <em>Nomenclatura Binomial</em> (Género y especie) para identificar cada organismo de forma universal[cite: 2].</p>
+        
+        <button class="btn-reveal" onclick="toggleAnswer('ans1')">¿Por qué es importante clasificar?</button>
+        <div id="ans1" class="answer-box">
+            Es fundamental para organizar la biodiversidad, entender el parentesco evolutivo entre especies y facilitar la comunicación científica global sin confusiones de nombres comunes[cite: 2].
+        </div>
+    </section>
+
+    <!-- LOS 5 REINOS -->
+    <section>
+        <h2 class="section-title">2. Los Cinco Reinos (Whittaker)</h2>
+        <div class="reinos-grid">
+            <!-- REINO MONERA -->
+            <div class="card-reino">
+                <h3><i class="fas fa-bacteria"></i> Monera</h3>
+                <p>Organismos **procariotas** (sin núcleo definido), unicelulares y microscópicos. Son los más antiguos[cite: 2].</p>
+                <button class="btn-reveal" onclick="toggleAnswer('ans-mon')">Ejemplos clave</button>
+                <div id="ans-mon" class="answer-box">Bacterias y Arqueas[cite: 2].</div>
+            </div>
+            <!-- REINO PROTISTA -->
+            <div class="card-reino">
+                <h3><i class="fas fa-microscope"></i> Protista</h3>
+                <p>Eucariotas simples. Es el grupo más diverso; incluye seres autótrofos y heterótrofos[cite: 2].</p>
+                <button class="btn-reveal" onclick="toggleAnswer('ans-pro')">Ejemplos clave</button>
+                <div id="ans-pro" class="answer-box">Amebas, Paramecios y Algas[cite: 2].</div>
+            </div>
+            <!-- REINO FUNGI -->
+            <div class="card-reino">
+                <h3><i class="fas fa-mushroom"></i> Fungi</h3>
+                <p>Seres heterótrofos por **absorción**. Descomponen la materia orgánica para alimentarse[cite: 2].</p>
+                <button class="btn-reveal" onclick="toggleAnswer('ans-fun')">Ejemplos clave</button>
+                <div id="ans-fun" class="answer-box">Levaduras, Mohos y Champiñones[cite: 2].</div>
+            </div>
+            <!-- REINO PLANTAE -->
+            <div class="card-reino">
+                <h3><i class="fas fa-leaf"></i> Plantae</h3>
+                <p>Multicelulares **autótrofos**. Realizan la fotosíntesis para convertir luz solar en energía química[cite: 2].</p>
+                <button class="btn-reveal" onclick="toggleAnswer('ans-pla')">Ejemplos clave</button>
+                <div id="ans-pla" class="answer-box">Musgos, Helechos y Plantas con flores[cite: 2].</div>
+            </div>
+            <!-- REINO ANIMALIA -->
+            <div class="card-reino">
+                <h3><i class="fas fa-dog"></i> Animalia</h3>
+                <p>Multicelulares **heterótrofos por ingestión**. Poseen capacidad de movimiento y sistema nervioso[cite: 2].</p>
+                <button class="btn-reveal" onclick="toggleAnswer('ans-ani')">Ejemplos clave</button>
+                <div id="ans-ani" class="answer-box">Insectos, Peces, Aves y Mamíferos[cite: 2].</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVIDADES INTERACTIVAS -->
+    <h2 class="section-title">3. Laboratorio de Actividades</h2>
+
+    <!-- ACTIVIDAD 1: DRAG & DROP -->
+    <div class="activity-card">
+        <h3><i class="fas fa-flask"></i> Actividad A: El Desafío del Biólogo</h3>
+        <p>Arrastra los organismos a su reino correspondiente.</p>
+        <div id="items" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="draggable-item" draggable="true" ondragstart="drag(event)" id="org1" data-target="animal">León</div>
+            <div class="draggable-item" draggable="true" ondragstart="drag(event)" id="org2" data-target="plantae">Pino</div>
+            <div class="draggable-item" draggable="true" ondragstart="drag(event)" id="org3" data-target="monera">Estreptococo</div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <div class="drop-zone" id="target-animal" ondrop="drop(event)" ondragover="allowDrop(event)">Reino Animalia</div>
+            <div class="drop-zone" id="target-plantae" ondrop="drop(event)" ondragover="allowDrop(event)">Reino Plantae</div>
+        </div>
+    </div>
+
+    <!-- ACTIVIDAD 2: TRIVIA DE CRITERIOS -->
+    <div class="activity-card">
+        <h3><i class="fas fa-question-circle"></i> Actividad B: Trivia de Criterios</h3>
+        <p>¿Qué característica diferencia principalmente al Reino Fungi del Reino Plantae?</p>
+        <div style="margin-top:15px;">
+            <button class="btn-reveal" onclick="checkTrivia(true, this)">La forma de nutrición (Absorción vs Fotosíntesis)</button>
+            <button class="btn-reveal" onclick="checkTrivia(false, this)">El tipo de célula (Procariota vs Eucariota)</button>
+        </div>
+        <div id="trivia-feedback" class="answer-box"></div>
+    </div>
+
+    <!-- ACTIVIDAD 3: CASO CRÍTICO -->
+    <div class="activity-card">
+        <h3><i class="fas fa-lightbulb"></i> Actividad C: Análisis de Caso</h3>
+        <p>Encuentras un organismo multicelular, con núcleo definido, que no puede moverse y se alimenta de un tronco en descomposición. ¿A qué reino pertenece?</p>
+        <input type="text" id="case-study" placeholder="Escribe tu respuesta aquí..." style="padding:10px; border-radius:5px; border:1px solid #ccc; width:100%; margin-top:10px;">
+        <button class="btn-reveal" onclick="validateCase()">Validar Respuesta</button>
+        <div id="case-feedback" class="answer-box"></div>
+    </div>
+
+</div>
+
+<script>
+    /* JS: LÓGICA DE GAMIFICACIÓN Y FUNCIONALIDAD */
+    let score = 0;
+    let achievements = 0;
+
+    // Revelar respuestas teóricas
+    function toggleAnswer(id) {
+        const box = document.getElementById(id);
+        box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // Lógica Drag & Drop
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+    function drop(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const el = document.getElementById(data);
+        const targetId = ev.target.id;
+
+        if (targetId === "target-" + el.dataset.target) {
+            ev.target.appendChild(el);
+            el.style.background = "var(--correct)";
+            el.draggable = false;
+            updateScore(20);
+        } else {
+            alert("Ese organismo no pertenece a ese reino. Revisa la teoría.");
+        }
+    }
+
+    // Lógica Trivia
+    function checkTrivia(isCorrect, btn) {
+        const feedback = document.getElementById('trivia-feedback');
+        feedback.style.display = 'block';
+        if(isCorrect) {
+            feedback.innerHTML = "¡Correcto! Los hongos absorben, las plantas producen[cite: 2].";
+            feedback.style.color = "var(--correct)";
+            updateScore(15);
+            btn.disabled = true;
+        } else {
+            feedback.innerHTML = "Intenta de nuevo. Ambos son eucariotas.";
+            feedback.style.color = "red";
+        }
+    }
+
+    // Lógica Caso de Estudio
+    function validateCase() {
+        const val = document.getElementById('case-study').value.toLowerCase().trim();
+        const fb = document.getElementById('case-feedback');
+        fb.style.display = 'block';
+        if(val === 'fungi' || val === 'reino fungi' || val === 'hongos') {
+            fb.innerHTML = "¡Excelente análisis! Es un hongo descomponedor[cite: 2].";
+            fb.style.color = "var(--correct)";
+            updateScore(25);
+        } else {
+            fb.innerHTML = "Pista: Se alimenta de materia muerta y es eucariota.";
+            fb.style.color = "red";
+        }
+    }
+
+    function updateScore(pts) {
+        score += pts;
+        achievements++;
+        document.getElementById('score').innerText = score;
+        document.getElementById('achievements').innerText = achievements;
+    }
+</script>
+
+</body>
+</html>
